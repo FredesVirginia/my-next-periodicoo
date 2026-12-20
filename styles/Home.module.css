@@ -1,0 +1,157 @@
+.home {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  min-height: 100svh;
+  color: white;
+  background: #505050;
+  font-family: "Century Gothic", "Avenir Next", system-ui, sans-serif;
+}
+
+.background {
+  z-index: -1;
+  object-fit: cover;
+}
+
+.content {
+  display: grid;
+  grid-template-columns: 46% 52%;
+  justify-content: space-between;
+  align-content: center;
+  flex: 1;
+  padding: 5svh 6vw;
+  row-gap: min(4vw, 7svh);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.4em;
+  font-size: min(3.25vw, 6svh);
+  font-weight: 700;
+  letter-spacing: -0.045em;
+  text-transform: lowercase;
+  text-shadow: 0 0 0.15em #ffffff70;
+}
+
+.sky {
+  grid-column: 2;
+  grid-row: 1 / 3;
+  align-self: start;
+}
+
+.bio {
+  display: grid;
+  justify-items: start;
+  gap: 1.1em;
+  font-size: clamp(1rem, min(1.55vw, 2.8svh), 2rem);
+  line-height: 1.38;
+  text-shadow: 0 1px 4px #0003;
+}
+
+.profile {
+  display: flex;
+  align-items: center;
+  gap: 1.1em;
+}
+
+.profile h2 {
+  font-size: 1.9em;
+  font-weight: 700;
+  line-height: 1.2;
+  margin-bottom: 0.12em;
+}
+
+.photo {
+  width: 4.9em;
+  height: 4.9em;
+  flex: none;
+  border-radius: 50%;
+  border: 2px solid;
+  object-fit: cover;
+}
+
+.button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9em;
+  padding: 0.65em 1.6em;
+  border: 2px solid;
+  border-radius: 999px;
+  font-size: 0.88em;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 200ms;
+}
+
+.button svg {
+  font-size: 1.35em;
+  flex: none;
+}
+
+.button:hover,
+.button:focus-visible {
+  background: #ffffff20;
+}
+
+.footer {
+  display: grid;
+  place-items: center;
+  min-height: 16svh;
+  padding: 1rem;
+  font-size: clamp(0.7rem, 1vw, 1.2rem);
+  text-align: center;
+}
+
+@media (max-width: 960px), (max-aspect-ratio: 6/5) {
+  .home {
+    background: radial-gradient(ellipse at 35% 35%, #686868, #383838);
+  }
+
+  .background {
+    object-fit: cover;
+    object-position: 62% bottom;
+    mask-image: linear-gradient(to top, black 0 36vw, transparent 55vw);
+    max-height: 64vw;
+    margin-top: auto;
+  }
+
+  .content {
+    grid-template-columns: 100%;
+    width: min(100%, 42rem);
+    margin: auto;
+    align-content: start;
+    row-gap: 1.5rem;
+    padding: 2rem 6vw 29vw;
+  }
+
+  .brand {
+    font-size: clamp(1.5rem, 7vw, 2.6rem);
+    justify-content: center;
+  }
+
+  .sky {
+    grid-area: auto;
+  }
+
+  .bio {
+    font-size: clamp(0.95rem, 2.6vw, 1.2rem);
+  }
+
+  .photo {
+    width: 4em;
+    height: 4em;
+  }
+
+  .button {
+    justify-self: center;
+    padding: 0.8em 1em;
+  }
+
+  .footer {
+    min-height: 10vw;
+    background: black;
+  }
+}
