@@ -6,7 +6,6 @@
   min-height: 100svh;
   color: white;
   background: #505050;
-  font-family: "Century Gothic", "Avenir Next", system-ui, sans-serif;
 }
 
 .background {
@@ -48,6 +47,25 @@
   font-size: clamp(1rem, min(1.55vw, 2.8svh), 2rem);
   line-height: 1.38;
   text-shadow: 0 1px 4px #0003;
+}
+
+.presentation {
+  display: grid;
+  gap: 0.8em;
+  max-width: 60ch;
+  font-size: max(0.9rem, 0.85em);
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+
+.presentation strong {
+  font-weight: 600;
+}
+
+.closing {
+  border-inline-start: 2px solid #ffffff80;
+  padding-inline-start: 1em;
+  font-weight: 500;
 }
 
 .profile {
