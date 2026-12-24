@@ -32,7 +32,15 @@ export function Constellation({ count, texts }: ConstellationProps) {
                 />
               </svg>
             )}
-            <svg className={styles.star} viewBox="0 0 40 40" aria-hidden="true">
+            <svg
+              className={styles.star}
+              style={{
+                animationDuration: `${3200 + (index * 730) % 1900}ms`,
+                animationDelay: `-${index * 1570}ms`,
+              }}
+              viewBox="0 0 40 40"
+              aria-hidden="true"
+            >
               <path fill="currentColor" d="M20 0 24 16 40 20 24 24 20 40 16 24 0 20 16 16Z" />
             </svg>
             {texts[index] && (

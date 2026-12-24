@@ -50,6 +50,34 @@
   filter: drop-shadow(0 0 0.25em #b9e2ff) drop-shadow(0 0 0.6em #aadaff);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .star {
+    animation: twinkle ease-in-out infinite;
+  }
+}
+
+@keyframes twinkle {
+  0%, 100% {
+    opacity: 0.65;
+    transform: scale(0.88);
+  }
+
+  35% {
+    opacity: 1;
+    transform: scale(1.12);
+  }
+
+  55% {
+    opacity: 0.78;
+    transform: scale(0.95);
+  }
+
+  68% {
+    opacity: 0.95;
+    transform: scale(1.03);
+  }
+}
+
 .point::before,
 .point::after {
   content: "";

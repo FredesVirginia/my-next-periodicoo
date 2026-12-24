@@ -86,16 +86,16 @@ export default function Home() {
 
           <div className={styles.presentation}>
             <p>
-              <strong>El impulso insaciable y tirano de resolver,</strong> el
-              atrevimiento de construir caminos insospechados, la colision con
+              <strong>Me asemejo al impulso insaciable y tirano de resolver,</strong>la colision con
               otros y sus métodos, el estudio minucioso de aquello que puede ser
               insignificante y la delicada y metódica labor de formular una
               interrogante cada vez más precisa.
             </p>
-            <p>
+            <p className="text-[19px]">
               Porque una vez obtenido el resultado.
             </p>
-            <p className={styles.closing}>
+            <p className={`${styles.closing} text-[17px]
+            `}>
               Emerjo de las penumbras con la insolente tranquilidad de un
               conejito de las nieves que acaba de frustrar las pretensiones de
               un astuto Lince.
