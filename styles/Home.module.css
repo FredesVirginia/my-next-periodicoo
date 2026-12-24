@@ -91,17 +91,43 @@
 }
 
 .button {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   gap: 0.9em;
   padding: 0.65em 1.6em;
-  border: 2px solid;
+  border: 2px solid #ffffff80;
   border-radius: 999px;
   font-size: 0.68em;
   font-weight: 600;
   cursor: pointer;
   transition: background-color 200ms;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .button::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    border-radius: 50%;
+    offset-path: inset(-1px round 999px);
+    animation: borderGlow 5.5s linear infinite;
+    pointer-events: none;
+    width: 24px;
+    height: 4px;
+    background: linear-gradient(90deg, transparent, #aadaff99, white);
+    filter: blur(1.6px);
+    animation-delay: 90ms;
+  }
+
+}
+
+@keyframes borderGlow {
+  to {
+    offset-distance: 100%;
+  }
 }
 
 .button svg {
@@ -121,6 +147,7 @@
   padding: 1rem;
   font-size: clamp(0.7rem, 1vw, 1.2rem);
   text-align: center;
+  color: #686868;
 }
 
 @media (max-width: 960px), (max-aspect-ratio: 6/5) {

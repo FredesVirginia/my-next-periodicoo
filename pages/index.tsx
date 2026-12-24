@@ -79,14 +79,14 @@ export default function Home() {
           <div className={styles.profile}>
             <Image src={ME} alt="Vicky" priority className={styles.photo} />
             <div>
-              <h2>Soy Vicky,</h2>
+              <h2>Soy Vicky</h2>
              
             </div>
           </div>
 
           <div className={styles.presentation}>
             <p>
-              <strong>Me asemejo al impulso insaciable y tirano de resolver,</strong>la colision con
+              <strong>Me asemejo al impulso insaciable y tirano de resolver, </strong>la colision con
               otros y sus métodos, el estudio minucioso de aquello que puede ser
               insignificante y la delicada y metódica labor de formular una
               interrogante cada vez más precisa.
@@ -104,7 +104,7 @@ export default function Home() {
           <motion.button
             type="button"
             onClick={handleClick}
-            className={`${styles.button} animate__animated animate__pulse animate__slow animate__infinite`}
+            className={styles.button}
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             transition={{ delay: 1.2, duration: 0.5 }}
@@ -114,7 +114,7 @@ export default function Home() {
           </motion.button>
         </motion.section>
       </main>
-      <footer className={styles.footer}>
+      <footer className={`${styles.footer} text-gray-100`}>
         © 2025 Fredes Virginia - Todos los derechos reservados
       </footer>
     </div>
