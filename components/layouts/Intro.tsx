@@ -1,47 +1,51 @@
 import Image from "next/image";
+import { Montserrat } from "next/font/google";
+import type { ReactNode } from "react";
 import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
 import PERFIL from "../../public/assets/img/me4.jpeg";
 import FONDO from "../../public/assets/img/blogFondo.jpg";
-export default function Intro() {
+import styles from "@/styles/Intro.module.css";
+
+const montserrat = Montserrat({ subsets: ["latin"], display: "swap" });
+
+const networks = [
+  { name: "LinkedIn", icon: FaLinkedin, href: "https://www.linkedin.com/in/fredes-virginia-37889511b/" },
+  { name: "GitHub", icon: FaGithub, href: "https://github.com/FredesVirginia" },
+  { name: "Instagram", icon: FaInstagram, href: "https://www.instagram.com/jonh_clein_dev/" },
+];
+
+export default function Intro({ children }: { children?: ReactNode }) {
   return (
-   <div className="bg-gray-200 md:px-54     -mt-5 pb-8">
-  <div className="flex flex-col md:flex-row justify-between items-center gap-10 md:gap-20">
-    
-    {/* Texto e iconos */}
-    <div className="text-center md:text-left">
-      <p className="text-gray-600 text-2xl md:text-3xl font-bold">
-        Virginia Belen Fredes
-      </p>
-      <p className="text-gray-700 text-base md:text-xl mt-2">
-        Bienvenido a mi blog, el <span className="text-red-800">rincón 🍂 </span> donde Sherlock Holmes tomaría mate y
-        <span className="text-red-800"> escribiría ✍️ </span> en React.
-      </p>
-      
-      {/* Íconos redes */}
-      <div className="flex justify-center md:justify-start items-center gap-5 mt-6">
-        <a href="https://www.linkedin.com/in/fredes-virginia-37889511b/" target="_blank" rel="noopener noreferrer">
-          <FaLinkedin size={25} fill="gray" />
-        </a>
-        <a href="https://github.com/FredesVirginia" target="_blank" rel="noopener noreferrer">
-          <FaGithub size={25} fill="gray" />
-        </a>
-        <a href="https://www.instagram.com/jonh_clein_dev/" target="_blank" rel="noopener noreferrer">
-          <FaInstagram size={25} fill="gray" />
-        </a>
+    <header className={`${styles.intro} ${montserrat.className}`}>
+      <Image src={FONDO} alt="" fill priority sizes="100vw" className={styles.landscape} />
+      <div className={styles.container}>
+        {children}
+        <div className={styles.profile}>
+          <div className={styles.author}>
+            <Image
+              src={PERFIL}
+              alt="Virginia Belen Fredes"
+              priority
+              sizes="96px"
+              className={styles.portrait}
+            />
+            <div>
+              <h1>Virginia Belen Fredes</h1>
+              <div className={styles.socials}>
+                {networks.map(({ name, icon: Icon, href }) => (
+                  <a key={name} href={href} aria-label={name} target="_blank" rel="noopener noreferrer">
+                    <Icon aria-hidden="true" />
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
+          <p>
+            Bienvenido a mi blog, el rincón 🍂 donde Sherlock Holmes tomaría
+            mate y escribiría ✍️ en React.
+          </p>
+        </div>
       </div>
-    </div>
-
-    {/* Imagen */}
-    <div className="w-32 md:w-36 rounded-2xl shadow-2xl overflow-hidden">
-      <Image
-        src={PERFIL}
-        alt="Fondo"
-        priority
-        className="w-full h-full object-cover rounded-2xl"
-      />
-    </div>
-  </div>
-</div>
-
+    </header>
   );
 }
