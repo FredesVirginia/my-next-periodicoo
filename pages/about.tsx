@@ -55,7 +55,7 @@ export default function About() {
   </p>
 
   <h2 className="text-2xl sm:text-3xl text-center md:text-left font-bold mt-4">Lo que me inspira</h2>
-  <ul className="list-disc lista pl-6 text-base sm:text-lg text-gray-900 space-y-2">
+  <ul className="list-disc pl-6 text-base sm:text-lg text-gray-900 space-y-2">
     <li>
       🌱 Estoy enfocada en evolucionar continuamente, buscando el crecimiento tanto en lo personal como en lo profesional.
     </li>

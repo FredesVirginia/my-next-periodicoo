@@ -42,6 +42,11 @@
   border-bottom: 1px solid #ffffff45;
 }
 
+.articleHeader .navigation {
+  min-height: clamp(5rem, 9vw, 11rem);
+  border-bottom: 0;
+}
+
 .brand {
   gap: 0.4em;
   font-size: clamp(1.2rem, 1.8vw, 2rem);
@@ -177,4 +182,14 @@
     margin-top: 1rem;
     font-size: 0.95rem;
   }
+}
+
+.articleHeader .landscape {
+  object-position: center 63%;
+  mask-image: none;
+  max-height: none;
+}
+
+.articleHeader::before {
+  background: linear-gradient(90deg, #102838bf, #10283873 48%, #102838bc);
 }

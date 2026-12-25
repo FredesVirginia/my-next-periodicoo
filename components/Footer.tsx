@@ -1,11 +1,8 @@
-import { Montserrat } from "next/font/google";
 import { CottonIcon } from "./formas/CottonIcon";
-
-const montserrat = Montserrat({ subsets: ["latin"], display: "swap" });
 
 export default function Footer() {
   return (
-    <footer className={`${montserrat.className} mt-5 bg-[#102838] text-white`}>
+    <footer className="mt-5 bg-[#102838] text-white">
       <div className="mx-auto flex w-[88%] max-w-[94rem] flex-col items-center gap-3 py-5 text-center lg:flex-row lg:justify-between lg:gap-8 lg:py-6">
         <p className="flex items-center gap-2 whitespace-nowrap">
           <CottonIcon className="text-[#ffe1a7]" />

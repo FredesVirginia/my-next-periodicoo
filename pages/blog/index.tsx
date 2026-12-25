@@ -120,16 +120,7 @@ export default function Index() {
                         <h3 className="text-base font-semibold mb-2 text-gray-800">
                           {article.titulo}
                         </h3>
-                        <p
-                          className="text-gray-600 text-sm line-clamp-3"
-                          style={{
-                            display: "-webkit-box",
-                            WebkitLineClamp: 3,
-                            WebkitBoxOrient: "vertical",
-                            overflow: "hidden",
-                            textOverflow: "ellipsis",
-                          }}
-                        >
+                        <p className="text-gray-600 text-sm line-clamp-2">
                           {article.resumen}
                         </p>
 

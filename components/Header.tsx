@@ -13,11 +13,8 @@ export default function Header() {
   const mostrarIntro = ["/blog", "/about"].includes(router.pathname);
 
   const navigation = (
-    <nav
-      aria-label="Principal"
-      className={mostrarIntro ? styles.navigation : "flex items-center justify-between bg-gray-200 px-5 pt-20 pb-16 md:py-20 md:pl-52 md:pr-32"}
-    >
-      <h2 className={mostrarIntro ? styles.brand : "text-sky-900 h1-description md:flex-[2]"}>
+    <nav aria-label="Principal" className={styles.navigation}>
+      <h2 className={styles.brand}>
         {mostrarIntro && <CottonIcon />}
         Bolas de Algodón
       </h2>
@@ -33,7 +30,7 @@ export default function Header() {
       </button>
       <div
         id="blog-menu"
-        className={`${menuOpen ? "flex" : "hidden"} md:flex items-center max-md:absolute max-md:z-10 max-md:flex-col max-md:gap-4 max-md:rounded-2xl max-md:p-5 ${mostrarIntro ? styles.menu : "font-bold text-gray-700 max-md:top-20 max-md:right-12 max-md:w-80 max-md:bg-gray-100 md:flex-[3] md:justify-center md:gap-10"}`}
+        className={`${styles.menu} ${menuOpen ? "flex" : "hidden"} md:flex items-center max-md:absolute max-md:z-10 max-md:flex-col max-md:gap-4 max-md:rounded-2xl max-md:p-5`}
       >
         <Link href="/blog" aria-label="Inicio">
           <TiHome className="hidden md:block text-xl" />
@@ -55,5 +52,5 @@ export default function Header() {
     </nav>
   );
 
-  return mostrarIntro ? <Intro>{navigation}</Intro> : navigation;
+  return <Intro compact={!mostrarIntro}>{navigation}</Intro>;
 }
