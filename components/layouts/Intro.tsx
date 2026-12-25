@@ -1,6 +1,7 @@
 import Image from "next/image";
 import { FaGithub, FaInstagram, FaLinkedin } from "react-icons/fa";
-import PERFIL from "../../public/assets/img/me10.png";
+import PERFIL from "../../public/assets/img/me4.jpeg";
+import FONDO from "../../public/assets/img/blogFondo.jpg";
 export default function Intro() {
   return (
    <div className="bg-gray-200 md:px-54     -mt-5 pb-8">

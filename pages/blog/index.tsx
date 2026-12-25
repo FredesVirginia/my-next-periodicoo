@@ -42,8 +42,6 @@ export default function Index() {
     );
   }
 
-  console.log("LA DATA ES ", data);
-  console.log("LA RESPONSE ES ", response);
   return (
     <Layout>
       <div>
