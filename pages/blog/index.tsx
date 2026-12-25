@@ -22,7 +22,7 @@ const cardVariants = {
 };
 
 export default function Index() {
-  const { data, response } = useBlog();
+  const { data } = useBlog();
   const router = useRouter();
   const [loading, setLoing] = useState(false);
 
